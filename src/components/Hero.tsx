@@ -9,7 +9,7 @@ import photo3 from '../assets/three.jpg'
 import photo4 from '../assets/images.jpeg'
 
 const PHOTOS = [photo1, photo2, photo3, photo4]
-const SECONDS_PER_PHOTO = 6
+const SECONDS_PER_PHOTO = 3
 
 const rise = {
   hidden: { opacity: 0, y: 28 },
