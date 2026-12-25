@@ -10,8 +10,13 @@ import { RequireAuth } from './features/auth/RequireAuth'
 import { AppShell } from './features/shell/AppShell'
 import { NotBuiltYet } from './features/shell/NotBuiltYet'
 import { TrainerRegistrationPage } from './features/trainer-registration/TrainerRegistrationPage'
+import { BatchesPage } from './features/trainers/BatchesPage'
+
 import { ReviewPage } from './features/trainers/ReviewPage'
 import { TrainerFile } from './features/trainers/TrainerFile'
+import { BatchPage } from './features/trainers/BatchePage'
+import { StaffPage } from './features/staff/StaffPage'
+import { TrainersPage } from './features/trainers/TrainersPage'
 
 function LandingPage() {
   return (
@@ -49,10 +54,19 @@ export default function App() {
           {/* Only people who are logged in */}
           <Route element={<RequireAuth />}>
             <Route path="/app" element={<AppShell />}>
+              {/* State: review trainers */}
               <Route path="review" element={<ReviewPage />}>
                 <Route path=":trainerId" element={<TrainerFile />} />
               </Route>
-
+<Route path="trainers" element={<TrainersPage />}>
+  <Route path=":trainerId" element={<TrainerFile />} />
+</Route>
+              {/* HQ: approve batches */}
+              <Route path="batches" element={<BatchesPage />} />
+              <Route path="batches/:batchId" element={<BatchPage />}>
+                <Route path=":trainerId" element={<TrainerFile />} />
+              </Route>
+<Route path="staff" element={<StaffPage />} />
               {/* Pages we have not built yet */}
               <Route path="*" element={<NotBuiltYet />} />
             </Route>

@@ -9,6 +9,7 @@ export interface RegistrationReceipt {
 
 export function registerTrainer(application: TrainerApplication) {
   // The backend finds the state from the LGA, and does not need to know that "Other" was ticked.
+  
   const { stateId: _stateId, teachesOther, otherSkill, ...rest } = application
 console.log(_stateId)
   const details = {

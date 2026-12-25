@@ -57,9 +57,11 @@ function OpenFile({ trainer }: { trainer: TrainerDetails }) {
   const canOpenDocuments = session?.role === 'NyscState' || session?.role === 'NyscNationalHQ'
 
   // The state can decide until the trainer is sent to HQ.
-  const canDecide =
-    session?.role === 'NyscState' &&
-    (trainer.status === 'PendingStateReview' || trainer.status === 'ReadyForHq')
+ // The state decides before sending. HQ can still reject someone the state sent.
+const canDecide =
+  (session?.role === 'NyscState' &&
+    (trainer.status === 'PendingStateReview' || trainer.status === 'ReadyForHq')) ||
+  (session?.role === 'NyscNationalHQ' && trainer.status === 'SentToHq')
 
   const photo = trainer.documents.find(({ type }) => type === 'PassportPhoto')
   const skills = trainer.otherSkill
