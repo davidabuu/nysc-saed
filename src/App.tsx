@@ -1,11 +1,17 @@
 import { MotionConfig } from 'motion/react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router'
+import { Toaster } from 'sonner'
 import { About } from './components/About'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
-import { LoginPage } from './components/LoginPage'
 import { PartnerRegisterPage } from './components/PartnerRegisterPage'
-import { TrainerRegisterPage } from './components/TrainerRegisterPage'
+import { LoginPage } from './features/auth/LoginPage'
+import { RequireAuth } from './features/auth/RequireAuth'
+import { AppShell } from './features/shell/AppShell'
+import { NotBuiltYet } from './features/shell/NotBuiltYet'
+import { TrainerRegistrationPage } from './features/trainer-registration/TrainerRegistrationPage'
+import { ReviewPage } from './features/trainers/ReviewPage'
+import { TrainerFile } from './features/trainers/TrainerFile'
 
 function LandingPage() {
   return (
@@ -32,11 +38,26 @@ export default function App() {
   return (
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
+        <Toaster position="top-center" richColors closeButton toastOptions={{ className: 'font-sans' }} />
         <Routes>
+          {/* Anyone can open these */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/register/trainer" element={<TrainerRegisterPage />} />
+          <Route path="/register/trainer" element={<TrainerRegistrationPage />} />
           <Route path="/register/partner" element={<PartnerRegisterPage />} />
+
+          {/* Only people who are logged in */}
+          <Route element={<RequireAuth />}>
+            <Route path="/app" element={<AppShell />}>
+              <Route path="review" element={<ReviewPage />}>
+                <Route path=":trainerId" element={<TrainerFile />} />
+              </Route>
+
+              {/* Pages we have not built yet */}
+              <Route path="*" element={<NotBuiltYet />} />
+            </Route>
+          </Route>
+
           <Route path="*" element={<ComingNext />} />
         </Routes>
       </MotionConfig>
