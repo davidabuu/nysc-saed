@@ -6,6 +6,7 @@ export type Role =
   | 'NyscLgi'
   | 'Trainer'
   | 'CorpsMember'
+  | 'Security'
   | 'Partner'
   | 'Agent'
 

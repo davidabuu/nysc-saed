@@ -1,11 +1,13 @@
-
 import {
+  BookOpen,
   ClipboardCheck,
+  DoorOpen,
+  FileClock,
   GraduationCap,
   House,
   Inbox,
   Search,
-
+  Tent,
   UserCog,
   Users,
   type LucideIcon,
@@ -19,24 +21,39 @@ export interface MenuItem {
 }
 
 const trainers: MenuItem = { to: '/app/trainers', label: 'Trainers', icon: Users }
+const classes: MenuItem = { to: '/app/training', label: 'Classes', icon: BookOpen }
+const camps: MenuItem = { to: '/app/camps', label: 'Camps', icon: Tent }
+const leaveRequests: MenuItem = { to: '/app/leave-requests', label: 'Leave requests', icon: FileClock }
+const staff: MenuItem = { to: '/app/staff', label: 'Staff', icon: UserCog }
 const welcome: MenuItem = { to: '/app/welcome', label: 'Welcome', icon: House }
 
 /** The menu is also the access list: a page that is not here cannot be opened by that role. */
 export const MENU: Record<Role, [MenuItem, ...MenuItem[]]> = {
   NyscNationalHQ: [
-    { to: '/app/batches', label: 'Trainer batches', icon: Inbox },
-    trainers,
-    { to: '/app/staff', label: 'Staff', icon: UserCog },
-  ],
-  NyscState: [
-    { to: '/app/review', label: 'Review trainers', icon: ClipboardCheck },
-  
-    trainers,
-    { to: '/app/staff', label: 'LGIs', icon: UserCog },
-  ],
-  NyscLgi: [trainers],
+  { to: '/app/batches', label: 'Trainer batches', icon: Inbox },
+  trainers,
+  classes,
+  camps,
+  leaveRequests,
+  staff,
+],
+NyscState: [
+  { to: '/app/review', label: 'Review trainers', icon: ClipboardCheck },
+  trainers,
+  classes,
+  camps,
+  leaveRequests,
+  staff,
+],
+ 
+  NyscLgi: [trainers, classes],
   Trainer: [{ to: '/app/classes', label: 'My classes', icon: GraduationCap }],
-  CorpsMember: [{ to: '/app/find-trainer', label: 'Find a trainer', icon: Search }],
+  CorpsMember: [
+    { to: '/app/my-class', label: 'My class', icon: GraduationCap },
+    { to: '/app/find-class', label: 'Find a class', icon: Search },
+     { to: '/app/my-camp', label: 'My camp', icon: Tent },
+  ],
+  Security: [{ to: '/app/gate', label: 'Camp gate', icon: DoorOpen }],
   Partner: [welcome],
   Agent: [welcome],
 }

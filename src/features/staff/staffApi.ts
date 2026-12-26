@@ -2,7 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { api } from '../../lib/api'
 import type { Page } from '../trainers/trainersApi'
 
-export type StaffRole = 'NyscState' | 'NyscLgi'
+export type StaffRole = 'NyscState' | 'NyscLgi' | 'Security'
 
 export interface StaffMember {
   id: string
@@ -42,10 +42,14 @@ export interface CreatedStaff {
   email: string
   temporaryPassword: string
 }
-
+const ADD_PATHS: Record<StaffRole, string> = {
+  NyscState: '/api/admin/state-coordinators',
+  NyscLgi: '/api/admin/lgis',
+  Security: '/api/admin/security',
+}
 export function useAddStaff(role: StaffRole) {
   const queryClient = useQueryClient()
-  const path = role === 'NyscState' ? '/api/admin/state-coordinators' : '/api/admin/lgis'
+  const path = ADD_PATHS[role]
 
   return useMutation({
     mutationFn: (staff: NewStaff) => api.post<CreatedStaff>(path, staff),

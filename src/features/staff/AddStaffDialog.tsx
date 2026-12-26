@@ -12,6 +12,7 @@ import { useLgas, useStates } from '../lookup/lookup'
 const ROLE_NAMES: Record<StaffRole, string> = {
   NyscState: 'state coordinator',
   NyscLgi: 'LGI',
+    Security: 'security officer',
 }
 
 const createSchema = (role: StaffRole) =>

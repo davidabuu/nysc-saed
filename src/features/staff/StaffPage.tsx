@@ -14,6 +14,7 @@ import { useDebounced } from '../../lib/usedebounced'
 const TABS: { role: StaffRole; label: string; addLabel: string }[] = [
   { role: 'NyscState', label: 'State coordinators', addLabel: 'Add coordinator' },
   { role: 'NyscLgi', label: 'LGIs', addLabel: 'Add LGI' },
+  { role: 'Security', label: 'Security officers', addLabel: 'Add security officer' },
 ]
 
 export function StaffPage() {
@@ -21,6 +22,9 @@ export function StaffPage() {
   const { data: profile } = useProfile()
   const states = useStates()
   const isHq = session?.role === 'NyscNationalHQ'
+
+  // A coordinator cannot add other coordinators.
+  const tabs = isHq ? TABS : TABS.filter((item) => item.role !== 'NyscState')
 
   const [role, setRole] = useState<StaffRole>(isHq ? 'NyscState' : 'NyscLgi')
   const [typed, setTyped] = useState('')
@@ -30,7 +34,7 @@ export function StaffPage() {
 
   const search = useDebounced(typed.trim())
   const staff = useStaff({ role, search, page })
-  const tab = TABS.find((item) => item.role === role) ?? TABS[1]
+  const tab = tabs.find((item) => item.role === role) ?? tabs[0] ?? TABS[1]
 
   // A coordinator can only add people in their own state.
   const ownState = states.data?.find(({ name }) => name === profile?.state)
@@ -46,9 +50,7 @@ export function StaffPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-3xl font-semibold tracking-tight">
-          {isHq ? 'Staff' : 'LGIs'}
-        </h1>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Staff</h1>
         <button
           type="button"
           disabled={!canAdd}
@@ -64,35 +66,37 @@ export function StaffPage() {
         className="mt-6 overflow-hidden rounded-xl border border-ink/10 bg-white shadow-sm shadow-ink/5"
       >
         {/* Tabs */}
-        {isHq && (
-          <div role="group" aria-label="Show" className="flex border-b border-ink/10">
-            {TABS.map((item) => {
-              const isActive = item.role === role
-              return (
-                <button
-                  key={item.role}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    setRole(item.role)
-                    setPage(1)
-                  }}
-                  className={`relative min-h-13 cursor-pointer px-4 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                    isActive ? 'text-primary' : 'text-ink/60 hover:text-ink'
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-primary"
-                    />
-                  )}
-                </button>
-              )
-            })}
-          </div>
-        )}
+        <div
+          role="group"
+          aria-label="Show"
+          className="flex overflow-x-auto border-b border-ink/10"
+        >
+          {tabs.map((item) => {
+            const isActive = item.role === role
+            return (
+              <button
+                key={item.role}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => {
+                  setRole(item.role)
+                  setPage(1)
+                }}
+                className={`relative min-h-13 shrink-0 cursor-pointer px-4 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+                  isActive ? 'text-primary' : 'text-ink/60 hover:text-ink'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-primary"
+                  />
+                )}
+              </button>
+            )
+          })}
+        </div>
 
         {/* Search */}
         <div className="border-b border-ink/10 p-4">
@@ -139,7 +143,7 @@ export function StaffPage() {
           <div className={`overflow-x-auto ${staff.isPlaceholderData ? 'opacity-50' : ''}`}>
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-ink/10 bg-ink/2 text-left text-xs font-semibold tracking-wider text-ink/55 uppercase">
+                <tr className="border-b border-ink/10 bg-ink/[0.02] text-left text-xs font-semibold tracking-wider text-ink/55 uppercase">
                   <th scope="col" className="px-4 py-3 sm:px-5">
                     Name
                   </th>
