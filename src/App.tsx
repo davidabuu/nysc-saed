@@ -7,8 +7,10 @@ import { Hero } from "./components/Hero";
 import { PartnerRegisterPage } from "./components/PartnerRegisterPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RequireAuth } from "./features/auth/RequireAuth";
+import { CampsPage } from "./features/camps/CampPage";
 import { CampPeoplePage } from "./features/camps/CampPeoplePage";
-;
+import { GatePage } from "./features/camps/GatePage";
+import { LeaveRequestsPage } from "./features/camps/LeaveRequestPage";
 import { MyCampPage } from "./features/camps/MyCampPage";
 import { CertificatePage } from "./features/certificates/CertificatePage";
 import { ClassMonitorPage } from "./features/class-monitor/ClassMonitorPage";
@@ -16,6 +18,9 @@ import { FindClassPage } from "./features/corps-training/FindClasses";
 import { MyClassPage } from "./features/corps-training/MyClassPage";
 import { AppShell } from "./features/shell/AppShell";
 import { NotBuiltYet } from "./features/shell/NotBuiltYet";
+import { AlertPage } from "./features/sos/AlertPage";
+
+import { EmergencyPage } from "./features/sos/EmergencyPage";
 import { StaffPage } from "./features/staff/StaffPage";
 import { TrainerRegistrationPage } from "./features/trainer-registration/TrainerRegistrationPage";
 import { BatchPage } from "./features/trainers/BatchePage";
@@ -26,9 +31,7 @@ import { TrainersPage } from "./features/trainers/TrainersPage";
 import { ClassPage } from "./features/training/ClassPage";
 import { MyClassesPage } from "./features/training/MyClassesPage";
 import { NewClassPage } from "./features/training/NextClassPage";
-import { GatePage } from "./features/camps/GatePage";
-import { LeaveRequestsPage } from "./features/camps/LeaveRequestPage";
-import { CampsPage } from "./features/camps/CampPage";
+import { AlertsPage } from "./features/sos/AlertPages";
 
 function LandingPage() {
   return (
@@ -95,7 +98,7 @@ export default function App() {
               path="/app"
               element={<AppShell />}
             >
-              {/* Corps member: training and camp */}
+              {/* Corps member: training, camp and emergency */}
               <Route
                 path="find-class"
                 element={<FindClassPage />}
@@ -107,6 +110,10 @@ export default function App() {
               <Route
                 path="my-camp"
                 element={<MyCampPage />}
+              />
+              <Route
+                path="emergency"
+                element={<EmergencyPage />}
               />
 
               {/* Security: the camp gate */}
@@ -127,6 +134,16 @@ export default function App() {
               <Route
                 path="classes/:classId"
                 element={<ClassPage />}
+              />
+
+              {/* HQ, state and LGI: SOS alerts */}
+              <Route
+                path="sos"
+                element={<AlertsPage />}
+              />
+              <Route
+                path="sos/:alertId"
+                element={<AlertPage />}
               />
 
               {/* State: review trainers */}

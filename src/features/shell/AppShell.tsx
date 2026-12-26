@@ -6,7 +6,8 @@ import type { Role } from '../auth/authApi'
 import { useAuth } from '../auth/authContext'
 import { useProfile, type Profile } from '../auth/useProfile'
 import { MENU, type MenuItem } from './navigation'
-
+import { SosTracker } from '../sos/SosTracker'
+import { SosWatcher } from '../sos/SosWatcher'
 /** The office or place this person works from. */
 function getOffice(role: Role, profile: Profile | undefined) {
   const state = profile?.state === 'FCT' ? 'FCT' : profile?.state && `${profile.state} State`
@@ -107,6 +108,8 @@ export function AppShell() {
 
       {/* Main content */}
       <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 sm:px-8 lg:pt-10 lg:pb-16">
+        {session?.role === 'CorpsMember' && <SosTracker />}
+        {(session?.role === 'NyscNationalHQ' || session?.role === 'NyscState' || session?.role === 'NyscLgi') && <SosWatcher />}
         <Outlet />
       </main>
 
