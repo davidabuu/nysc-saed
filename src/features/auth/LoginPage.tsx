@@ -102,15 +102,12 @@ export function LoginPage() {
           <div className="mt-7">{tab === 'corps' ? <CorpsLoginForm /> : <StaffLoginForm />}</div>
 
           {tab === 'staff' && (
-            <p className="mt-1 border-t border-ink/15 pt-5">
-              Do you have a skill to teach?{' '}
-              <Link
-                to="/register/trainer"
-                className="font-semibold text-primary underline underline-offset-4 hover:text-ink"
-              >
-                Register as a SAED trainer
-              </Link>
-            </p>
+            <p>
+  Trainer, housing agent or partner?{' '}
+  <Link to="/register" className="font-semibold text-primary underline underline-offset-4">
+    Register here
+  </Link>
+</p>
           )}
         </div>
       </main>

@@ -14,7 +14,7 @@ import { LoadError, LoadingRows } from '../../components/Feedback'
 import { formatClassTime, formatDate, sortTimes } from '../training/classText'
 import { useCurrentClass, useLeaveClass, type CurrentClass } from './corpsClassesApi'
 import { PastClasses } from './PastClasses'
-
+import { SharingSwitch } from '../partners/SharingSwitch'
 const REQUIRED_PERCENT = 70
 
 export function MyClassPage() {
@@ -114,8 +114,8 @@ export function MyClassPage() {
           </article>
         )}
       </div>
-
-      <PastClasses />
+<SharingSwitch />
+<PastClasses />
 
       {isLeaving && item && (
         <LeaveDialog title={item.title} onClose={() => setIsLeaving(false)} />

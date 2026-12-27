@@ -4,7 +4,7 @@ import { Toaster } from "sonner";
 import { About } from "./components/About";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
-import { PartnerRegisterPage } from "./components/PartnerRegisterPage";
+import { RegisterPage } from "./components/RegisterPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RequireAuth } from "./features/auth/RequireAuth";
 import { CampsPage } from "./features/camps/CampPage";
@@ -16,10 +16,21 @@ import { CertificatePage } from "./features/certificates/CertificatePage";
 import { ClassMonitorPage } from "./features/class-monitor/ClassMonitorPage";
 import { FindClassPage } from "./features/corps-training/FindClasses";
 import { MyClassPage } from "./features/corps-training/MyClassPage";
+import { AddHousePage } from "./features/housing/AddHousePage";
+import { AdminHousesPage } from "./features/housing/AdminHousesPage";
+import { AgentPage } from "./features/housing/AgentPage";
+import { AgentRegisterPage } from "./features/housing/AgentRegisterPage";
+import { AgentsPage } from "./features/housing/AgentsPage";
+import { FindHousePage } from "./features/housing/FindHousePage";
+import { HousePage } from "./features/housing/HousePage";
+import { MyHousesPage } from "./features/housing/MyHousesPage";
+import { PartnerDashboard } from "./features/partners/PartnerDashboard";
+import { PartnerRegisterPage } from "./features/partners/PartnerRegisterPage";
+import { PartnersPage } from "./features/partners/PartnersPage";
 import { AppShell } from "./features/shell/AppShell";
 import { NotBuiltYet } from "./features/shell/NotBuiltYet";
 import { AlertPage } from "./features/sos/AlertPage";
-
+import { AlertsPage } from "./features/sos/AlertPages";
 import { EmergencyPage } from "./features/sos/EmergencyPage";
 import { StaffPage } from "./features/staff/StaffPage";
 import { TrainerRegistrationPage } from "./features/trainer-registration/TrainerRegistrationPage";
@@ -31,7 +42,6 @@ import { TrainersPage } from "./features/trainers/TrainersPage";
 import { ClassPage } from "./features/training/ClassPage";
 import { MyClassesPage } from "./features/training/MyClassesPage";
 import { NewClassPage } from "./features/training/NextClassPage";
-import { AlertsPage } from "./features/sos/AlertPages";
 
 function LandingPage() {
   return (
@@ -80,8 +90,16 @@ export default function App() {
             element={<LoginPage />}
           />
           <Route
+            path="/register"
+            element={<RegisterPage />}
+          />
+          <Route
             path="/register/trainer"
             element={<TrainerRegistrationPage />}
+          />
+          <Route
+            path="/register/agent"
+            element={<AgentRegisterPage />}
           />
           <Route
             path="/register/partner"
@@ -98,7 +116,7 @@ export default function App() {
               path="/app"
               element={<AppShell />}
             >
-              {/* Corps member: training, camp and emergency */}
+              {/* Corps member: training, camp, housing and emergency */}
               <Route
                 path="find-class"
                 element={<FindClassPage />}
@@ -110,6 +128,14 @@ export default function App() {
               <Route
                 path="my-camp"
                 element={<MyCampPage />}
+              />
+              <Route
+                path="houses"
+                element={<FindHousePage />}
+              />
+              <Route
+                path="houses/:houseId"
+                element={<HousePage />}
               />
               <Route
                 path="emergency"
@@ -136,6 +162,22 @@ export default function App() {
                 element={<ClassPage />}
               />
 
+              {/* Housing agent: their houses */}
+              <Route
+                path="my-houses"
+                element={<MyHousesPage />}
+              />
+              <Route
+                path="my-houses/new"
+                element={<AddHousePage />}
+              />
+
+              {/* Partner: totals and trained people */}
+              <Route
+                path="trained"
+                element={<PartnerDashboard />}
+              />
+
               {/* HQ, state and LGI: SOS alerts */}
               <Route
                 path="sos"
@@ -157,7 +199,7 @@ export default function App() {
                 />
               </Route>
 
-              {/* HQ: approve batches */}
+              {/* HQ: approve batches and partners */}
               <Route
                 path="batches"
                 element={<BatchesPage />}
@@ -171,6 +213,10 @@ export default function App() {
                   element={<TrainerFile />}
                 />
               </Route>
+              <Route
+                path="partners"
+                element={<PartnersPage />}
+              />
 
               {/* HQ, state and LGI: trainers and classes they are allowed to see */}
               <Route
@@ -185,6 +231,20 @@ export default function App() {
               <Route
                 path="training"
                 element={<ClassMonitorPage />}
+              />
+
+              {/* HQ, state and LGI: housing agents and houses */}
+              <Route
+                path="agents"
+                element={<AgentsPage />}
+              />
+              <Route
+                path="agents/:agentId"
+                element={<AgentPage />}
+              />
+              <Route
+                path="housing"
+                element={<AdminHousesPage />}
               />
 
               {/* HQ and state: camps */}
